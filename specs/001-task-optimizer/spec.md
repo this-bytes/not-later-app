@@ -71,6 +71,7 @@ As a user, I want to receive notifications when the plan changes (swaps, blocked
 - **FR-007**: The system MUST provide REST API endpoints for plan recompute, fetching current plan, accepting/reverting swaps, and acknowledging notifications.
 - **FR-008**: The system MUST publish task state transitions and swap events to an event bus (Redis) for integrations and auditing.
 - **FR-009**: The Notification Worker MUST deliver user-facing messages about plan changes and expose pluggable delivery hooks (push, email, webhooks).
+ - **FR-009**: The Notification Worker MUST deliver user-facing messages about plan changes and **initially** expose delivery hooks for **Webhooks and Discord (via webhook)**. Push and email are planned extensions for later phases.
 - **FR-010**: The system MUST log auditable state transitions for tasks and optimization decisions (swap reason, prior state, post state, timestamp) and persist them for replay/debug.
 - **FR-011**: The system MUST include contract tests validating Signal → Event → Optimizer flows and API contracts for swap/accept/revert operations.
 
@@ -117,6 +118,7 @@ Resolved clarifications:
 ---
 
 **Next steps**: Resolve the three clarifications above, create the initial database migration (Postgres with JSONB), implement a minimal Signal Service and Optimizer skeleton with contract tests, and provide a sample docker-compose to run PostgreSQL + Redis + the service locally.
+
 # Feature Specification: [FEATURE NAME]
 
 **Feature Branch**: `[###-feature-name]`

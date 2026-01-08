@@ -1,0 +1,97 @@
+openapi: 3.0.3
+info:
+  title: Not Later Task Optimizer API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Task:
+      type: object
+      required: [title, metadata]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        metadata:
+          type: object
+    Plan:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        assignments:
+          type: array
+          items:
+            type: object
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /tasks:
+    post:
+      summary: Create Task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
+      responses:
+        '201':
+          description: Created
+    get:
+      summary: List Tasks
+      responses:
+        '200':
+          description: OK
+  /plan:
+    get:
+      summary: Fetch current plan
+      responses:
+        '200':
+          description: OK
+  /recompute:
+    post:
+      summary: Trigger recompute (stateless)
+      security:
+        - bearerAuth: []
+      responses:
+        '202':
+          description: Recompute triggered
+  /swaps/{swap_id}/accept:
+    post:
+      summary: Accept a proposed swap
+      parameters:
+        - name: swap_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Swap accepted
+  /swaps/{swap_id}/revert:
+    post:
+      summary: Revert a swap
+      parameters:
+        - name: swap_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Swap reverted
